@@ -1,0 +1,26 @@
+# Entorno virtual
+venv/
+.env/
+
+# Variables sensibles
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# IDEs / editores
+.vscode/
+.idea/
+
+# Archivos temporales
+*.tmp

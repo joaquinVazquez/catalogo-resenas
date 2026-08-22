@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Catálogo de Reseñas</title>
+
+    <!-- -------------------------------
+         ESTILOS BÁSICOS
+    -------------------------------- -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1, h2 {
+            text-align: center;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        form {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background-color: #007BFF;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .resena {
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .resena img {
+            max-width: 100%;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .meta {
+            font-size: 0.9em;
+            color: #555;
+        }
+
+        .eliminar-btn {
+            background-color: #dc3545;
+            margin-top: 10px;
+        }
+
+        .eliminar-btn:hover {
+            background-color: #a71d2a;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Catálogo de Reseñas</h1>
+
+    <!-- -------------------------------
+         FORMULARIO DE NUEVA RESEÑA
+    -------------------------------- -->
+    <form action="{{ url_for('agregar_resena') }}" method="POST">
+        <h2>Agregar nueva reseña</h2>
+
+        <label>Título</label>
+        <input type="text" name="titulo" required>
+
+        <label>Tipo</label>
+        <select name="tipo" required>
+            <option value="Película">Película</option>
+            <option value="Libro">Libro</option>
+            <option value="Restaurante">Restaurante</option>
+        </select>
+
+        <label>Comentario</label>
+        <textarea name="comentario" rows="4" required></textarea>
+
+        <label>Calificación (1 a 5, opcional)</label>
+        <input type="number" name="calificacion" min="1" max="5">
+
+        <label>URL de imagen (opcional)</label>
+        <input type="url" name="imagen_url">
+
+        <button type="submit">Guardar reseña</button>
+    </form>
+
+    <!-- -------------------------------
+         LISTADO DE RESEÑAS
+    -------------------------------- -->
+    <h2>Reseñas recientes</h2>
+
+    {% for resena in resenas %}
+        <div class="resena">
+
+            <h3>{{ resena.titulo }}</h3>
+
+            <p class="meta">
+                Tipo: {{ resena.tipo }} |
+                Fecha: {{ resena.fecha.strftime('%d/%m/%Y %H:%M') }}
+            </p>
+
+            <p>{{ resena.comentario }}</p>
+
+            <!-- Mostrar calificación solo si existe -->
+            {% if resena.calificacion %}
+                <p><strong>Calificación:</strong> {{ resena.calificacion }}/5</p>
+            {% endif %}
+
+            <!-- Mostrar imagen solo si existe -->
+            {% if resena.imagen_url %}
+                <img src="{{ resena.imagen_url }}" alt="Imagen de la reseña">
+            {% endif %}
+
+            <!-- Botón eliminar -->
+            <form action="{{ url_for('eliminar_resena', id=resena._id) }}" method="POST">
+                <button type="submit" class="eliminar-btn">Eliminar</button>
+            </form>
+
+        </div>
+    {% else %}
+        <p style="text-align:center;">No hay reseñas aún.</p>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
